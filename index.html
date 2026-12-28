@@ -81,18 +81,25 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 <div class="line"><span>화면 모드</span><div class="seg"><button type="button" id="light">라이트</button><button type="button" id="dark">다크</button><button type="button" id="custom">커스텀</button></div></div>
 <div id="customBox" hidden></div>
 <button type="button" class="line" id="manage"><span>품목 관리</span><span aria-hidden="true">›</span></button>
+<button type="button" class="line" id="catsBtn"><span>분류 관리</span><span aria-hidden="true">›</span></button>
 <button type="button" class="line" id="daysBtn"><span>발주 요일</span><span aria-hidden="true">›</span></button>
 <button type="button" class="line" id="verBtn" aria-expanded="false"><span>버전 정보</span><span>0.3</span></button>
 <div id="verNote" hidden>
 <p><b>현재 버전 0.3</b> · 파이널 테스트 중</p>
 <dl>
-<dt>0.3</dt><dd>파이널 테스트: 교차검증 · 발주 요일 · 화면 정리 · 커스텀 색상</dd>
+<dt>0.3</dt><dd>파이널 테스트: 교차검증 · 발주 요일 · 화면 정리 · 커스텀 색상 · 분류 관리</dd>
 <dt>0.2</dt><dd>웹 데이터베이스 구축</dd>
 <dt>0.1</dt><dd>첫 빌드: 발주 체크 · 품목 관리 · 복사</dd>
 </dl>
 </div>
 </div>
 <button type="button" id="histBtn" class="primary">발주 내역</button>
+</section>
+
+<section id="catsView" hidden>
+<p class="hint">▲▼ 순서 변경, ✎ 이름 수정, ✕ 삭제.</p>
+<form id="catAdd"><input id="catName" maxlength="8" placeholder="새 분류 이름 (8자까지)" aria-label="새 분류 이름" required><button class="primary">분류 추가</button></form>
+<div id="catsList" class="menu"></div>
 </section>
 
 <section id="daysView" hidden>
@@ -155,6 +162,15 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 #verNote{border-top:1px solid var(--line);padding:12px 14px;font-size:13px}
 #verNote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;color:var(--mute)}
 #verNote dt{font-weight:700}
+#catAdd{display:flex;gap:6px;margin-top:6px}
+#catAdd input{flex:1;min-width:0;height:44px;padding:0 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+#catAdd button{min-height:44px}
+.catrow{display:flex;align-items:center;gap:6px;padding:6px 8px 6px 14px}
+.catrow+.catrow{border-top:1px solid var(--line)}
+.catrow span{flex:1;min-width:0;font-size:15px}
+.catrow button{min-width:44px;min-height:40px;padding:0 10px}
+.catrow button:disabled{opacity:.3}
+.catrow input{flex:1;min-width:0;height:40px;padding:0 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 #histBtn{display:block;width:100%;min-height:54px;margin-top:20px;border-radius:12px;font-size:16px}
 .seg button{min-width:60px}
 #customBox{border-top:1px solid var(--line);padding:10px 14px}
@@ -206,7 +222,8 @@ const load=(k,d)=>{try{return JSON.parse(localStorage.getItem("jiarin-"+k))??d}c
 const save=(k,v)=>{try{localStorage.setItem("jiarin-"+k,JSON.stringify(v));return true}catch{$("status").hidden=false;$("status").textContent="저장 불가. 시크릿 모드 확인 필요.";return false}};
 let items=load("items2",SAMPLE),qty=load("qty",{}),cat="전체",managing=false,armed=null,editing=null;
 
-const cats=()=>[...new Set([...BASE,...items.map(i=>i.cat)])];
+let catList=load("cats",BASE);
+const cats=()=>[...new Set([...catList,...items.map(i=>i.cat)])];
 const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
 const picked=()=>items.filter(i=>qty[i.id]>0);
 
@@ -280,6 +297,11 @@ async function pull(){
   const f=await pullDoc();
   return f.items?JSON.parse(f.items.stringValue):null;
 }
+async function pushAll(values){
+  const names=Object.keys(values);
+  const r=await fetch(DOC+names.map(n=>"&updateMask.fieldPaths="+n).join(""),{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:Object.fromEntries(names.map(n=>[n,{stringValue:JSON.stringify(values[n])}]))})});
+  if(!r.ok)throw new Error(r.status);
+}
 // 지정한 칸만 덮어써서 품목과 발주 내역이 서로 지워지지 않게 한다
 async function push(field,value){
   const r=await fetch(`${DOC}&updateMask.fieldPaths=${field}`,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{[field]:{stringValue:JSON.stringify(value)}}})});
@@ -304,6 +326,7 @@ async function refresh(){
   try{
     const f=await pullDoc();
     if(f.days){days=JSON.parse(f.days.stringValue);save("days",days)}
+    if(f.cats&&!busy){catList=JSON.parse(f.cats.stringValue);save("cats",catList);options();render();if(!$("catsView").hidden&&!editCat)renderCats()}
     if(f.items&&!busy&&!editing){items=JSON.parse(f.items.stringValue);save("items2",items);options();render()}
     say("");
   }
@@ -360,6 +383,8 @@ function view(v){
   $("listView").hidden=v!=="list";$("sumView").hidden=v!=="sum";$("histView").hidden=v!=="hist";
   $("setView").hidden=v!=="set";
   $("daysView").hidden=v!=="days";
+  $("catsView").hidden=v!=="cats";
+  if(v==="cats"){editCat=dropCat=null;renderCats()}
   if(v==="days")renderDays();
   $("gear").hidden=v!=="list"||managing;
   $("home").hidden=!$("gear").hidden;
@@ -562,6 +587,75 @@ function renderDays(){
     })))));
 }
 $("daysBtn").onclick=()=>view("days");
+// 분류 순서와 이름
+let editCat=null,dropCat=null,catChain=Promise.resolve();
+function moveCat(i,step){
+  const next=[...cats()];
+  [next[i],next[i+step]]=[next[i+step],next[i]];
+  catList=next;save("cats",next);options();renderCats();
+  if(cloud)catChain=catChain.then(()=>push("cats",next)).then(()=>say(""),()=>say("분류 순서 웹 저장 실패."));
+}
+// 이름 수정(to=새 이름)과 삭제(to=null). 삭제한 분류의 품목은 '기타'로 옮긴다
+async function changeCat(old,to){
+  busy=true;
+  try{
+    if(cloud)say("저장 중");
+    const f=cloud?await pullDoc():{};
+    const base=f.items?JSON.parse(f.items.stringValue):items;
+    const nextItems=base.map(i=>i.cat===old?{...i,cat:to??"기타"}:i);
+    const nextCats=to?cats().map(c=>c===old?to:c):cats().filter(c=>c!==old);
+    if(!to&&base.some(i=>i.cat===old)&&!nextCats.includes("기타"))nextCats.push("기타");
+    const nextDays={...days};
+    if(to&&old in nextDays)nextDays[to]=nextDays[old];
+    delete nextDays[old];
+    // 품목, 분류, 발주 요일을 한 번에 바꿔서 어긋나지 않게 한다
+    if(cloud)await pushAll({items:nextItems,cats:nextCats,days:nextDays});
+    items=nextItems;catList=nextCats;days=nextDays;
+    save("items2",items);save("cats",catList);save("days",days);
+    if(cat===old)cat=to??"전체";
+    editCat=dropCat=null;options();say(cloud?"웹에 저장됨.":"");
+  }catch{say("저장 실패. 인터넷 확인 후 다시 시도.")}
+  finally{busy=false;renderCats()}
+}
+function renameCat(old,name){
+  if(busy)return;
+  if(!name||name===old){editCat=null;renderCats();return}
+  if(name==="전체"||cats().includes(name)){say("이미 있는 분류 이름.");return}
+  return changeCat(old,name);
+}
+function renderCats(){
+  const list=cats();
+  $("catsList").replaceChildren(...list.map((c,i)=>{
+    if(editCat===c){
+      const input=el("input",{value:c,maxLength:8,required:true});input.setAttribute("aria-label","분류 이름");
+      return el("form",{className:"catrow",onsubmit:e=>{e.preventDefault();renameCat(c,input.value.trim())}},
+        input,el("button",{textContent:"저장",className:"primary"}),
+        el("button",{type:"button",textContent:"취소",onclick:()=>{editCat=null;say("");renderCats()}}));
+    }
+    if(dropCat===c){
+      const n=items.filter(i=>i.cat===c).length;
+      return el("div",{className:"catrow"},el("span",{textContent:n?`${c} 삭제. 품목 ${n}개는 '기타'로 이동`:`${c} 삭제`}),
+        el("button",{type:"button",textContent:"정말 삭제",className:"primary",onclick:()=>{if(!busy)changeCat(c,null)}}),
+        el("button",{type:"button",textContent:"취소",onclick:()=>{dropCat=null;renderCats()}}));
+    }
+    const btn=(text,name,onclick,disabled)=>{const b=el("button",{type:"button",textContent:text,onclick,disabled});b.setAttribute("aria-label",`${c} ${name}`);return b};
+    return el("div",{className:"catrow"},el("span",{textContent:c}),
+      btn("▲","위로",()=>moveCat(i,-1),i===0),
+      btn("▼","아래로",()=>moveCat(i,1),i===list.length-1),
+      btn("✎","이름 수정",()=>{editCat=c;dropCat=null;renderCats()}),
+      btn("✕","삭제",()=>{dropCat=c;editCat=null;renderCats()},c==="기타"&&items.some(i=>i.cat===c)));
+  }));
+}
+$("catsBtn").onclick=()=>view("cats");
+$("catAdd").onsubmit=e=>{
+  e.preventDefault();
+  const name=$("catName").value.trim();
+  if(!name||busy)return;
+  if(name==="전체"||cats().includes(name)){say("이미 있는 분류 이름.");return}
+  const next=[...cats(),name];
+  catList=next;save("cats",next);$("catName").value="";editCat=dropCat=null;say("");options();renderCats();
+  if(cloud)catChain=catChain.then(()=>push("cats",next)).then(()=>say("웹에 저장됨."),()=>say("분류 추가 웹 저장 실패."));
+};
 $("verBtn").onclick=()=>{$("verNote").hidden=!$("verNote").hidden;$("verBtn").setAttribute("aria-expanded",!$("verNote").hidden)};
 $("done").onclick=()=>{
   $("out").value=sheet();$("copy").textContent="복사";showMissing();view("sum");
