@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>지아린 발주</title>
+<style>
+:root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--mute:#66736d;--line:#dbe2de;--accent:#a3231f;--on:#fff;--sel:#fbecea}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121614;--card:#1b211e;--ink:#e8eeeb;--mute:#94a29b;--line:#2d3632;--accent:#e2574f;--on:#1a0c0b;--sel:#33201e}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#121614;--card:#1b211e;--ink:#e8eeeb;--mute:#94a29b;--line:#2d3632;--accent:#e2574f;--on:#1a0c0b;--sel:#33201e}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Apple SD Gothic Neo","Noto Sans KR",sans-serif;padding:0 16px 96px}
+main{max-width:560px;margin:0 auto}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:10px;min-height:44px;padding:0 14px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<style>
+header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0 8px}
+h1{font-size:22px}
+#chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+#chips button{flex:none;border-radius:99px;min-height:40px}
+#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#status{color:var(--mute);font-size:14px}
+</style>
+<header><h1>지아린 발주</h1><div class="top"><button id="histBtn">내역</button><button id="manage">품목 관리</button><button id="home" hidden>홈</button></div></header>
+<p id="status" hidden></p>
+
+<section id="listView">
+<style>
+h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
+.row{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:6px}
+.row.on{background:var(--sel);border-color:var(--accent)}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.name small{color:var(--mute);margin-left:6px}
+.row button{width:44px;padding:0;font-size:20px}
+.row input{width:56px;height:44px;text-align:center;border:1px solid var(--line);border-radius:10px;background:var(--card);font-variant-numeric:tabular-nums}
+#addForm{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px 0}
+#addForm input,#addForm select{min-height:44px;border:1px solid var(--line);border-radius:10px;background:var(--card);padding:0 10px;min-width:0;width:100%}
+#addForm .wide{grid-column:1/-1}
+ .row.edit{display:grid;grid-template-columns:1fr 1fr;padding:8px;border-color:var(--accent)}
+.row.edit input,.row.edit select{width:100%;min-width:0;height:44px;text-align:left;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.row.edit .wide{grid-column:1/-1}
+.row.edit button{width:100%;font-size:16px}
+#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:3}
+#bar div{max-width:560px;margin:0 auto;display:flex;gap:8px}
+.primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
+#done{flex:1}
+</style>
+<nav id="chips" aria-label="분류"></nav>
+<form id="addForm" hidden>
+<input id="newName" class="wide" placeholder="품목명" required aria-label="품목명">
+<select id="newCat" aria-label="분류"></select>
+<input id="newUnit" placeholder="단위 (박스, kg)" aria-label="단위">
+<input id="newCatName" class="wide" placeholder="새 분류 이름" aria-label="새 분류 이름" hidden>
+<button class="wide primary">품목 추가</button>
+</form>
+<div id="list"></div>
+<div id="bar"><div><button id="clear">비우기</button><button id="done" class="primary">완료</button></div></div>
+</section>
+
+<section id="histView" hidden>
+<style>
+.top{display:flex;gap:4px}
+.entry{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;margin:6px 0}
+.entry p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
+.entry div{display:flex;gap:6px;justify-content:flex-end;margin-top:8px}
+#toHist{margin:6px 0 0}
+</style>
+<div id="histList"></div>
+</section>
+
+<section id="sumView" hidden>
+<button id="toHist">← 뒤로</button>
+<style>
+#out{width:100%;min-height:50vh;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;line-height:1.7;resize:vertical}
+.acts{display:flex;gap:8px}.acts button{flex:1}
+</style>
+<textarea id="out" readonly aria-label="발주서"></textarea>
+<div class="acts"><button id="back">수정</button><button id="copy">복사</button><button id="share" class="primary">카톡 보내기</button></div>
+</section>
+</main>
+
+<style>
+body{font-size:14px;padding:0 8px 68px}
+header{padding:6px 0 2px}
+h1{font-size:17px}
+button{min-height:34px;padding:0 10px;touch-action:manipulation}
+#chips{padding:4px 0;gap:4px}
+#chips button{min-height:30px;font-size:13px}
+#status{font-size:12px}
+h2{font-size:11px;padding:6px 0 3px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+.cell{display:flex;background:var(--card);border:1px solid var(--line);border-radius:8px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.cell.on{background:var(--sel);border-color:var(--accent)}
+.cell button{border:0;background:none;border-radius:0}
+.cell .pick{flex:1;min-width:0;min-height:40px;padding:2px 2px 2px 6px;text-align:left;font-size:13px;line-height:1.2;overflow-wrap:anywhere}
+.cell .pick b{display:block;color:var(--accent)}
+.cell .minus{width:28px;flex:none;padding:0;font-size:18px;border-left:1px solid var(--line)}
+.row{margin-bottom:4px;padding:3px 3px 3px 8px}
+.row button{width:36px}
+.row.edit input,.row.edit select,#addForm input,#addForm select{font-size:16px}
+#bar{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+#bar button{min-height:40px}
+#out{font-size:13px;line-height:1.5}
+.dense .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.dense h2{padding:2px 0 1px}
+.dense .cell button{min-height:35px}
+.dense .cell .pick{min-height:35px;padding-left:4px;font-size:12px}
+.dense .cell .minus{width:22px}
+</style>
+<script>
+// Firebase 설정: 아래 두 줄의 따옴표 안만 바꿔
+const PROJECT_ID="여기에_프로젝트ID";
+const API_KEY="여기에_API키";
+
+const BASE=["야채", "버섯류", "육류", "해산물", "깡통류", "소스류", "양념·가루", "기타"];
+const SAMPLE=[{"id":"j0","name":"대파","cat":"야채","unit":"","n":0},{"id":"j1","name":"청경채","cat":"야채","unit":"","n":1},{"id":"j2","name":"레몬","cat":"야채","unit":"","n":2},{"id":"j3","name":"청양고추","cat":"야채","unit":"","n":3},{"id":"j4","name":"홍고추","cat":"야채","unit":"","n":4},{"id":"j5","name":"파프리카","cat":"야채","unit":"","n":5},{"id":"j6","name":"피망","cat":"야채","unit":"","n":6},{"id":"j7","name":"당근","cat":"야채","unit":"","n":7},{"id":"j8","name":"송이","cat":"버섯류","unit":"","n":8},{"id":"j9","name":"목이버섯","cat":"버섯류","unit":"","n":9},{"id":"j10","name":"백목이","cat":"버섯류","unit":"","n":10},{"id":"j11","name":"동고버섯","cat":"버섯류","unit":"","n":11},{"id":"j12","name":"동고몰","cat":"버섯류","unit":"","n":12},{"id":"j13","name":"등심","cat":"육류","unit":"","n":13},{"id":"j14","name":"안심","cat":"육류","unit":"","n":14},{"id":"j15","name":"민찌","cat":"육류","unit":"","n":15},{"id":"j16","name":"닭정육","cat":"육류","unit":"","n":16},{"id":"j17","name":"짜장고기","cat":"육류","unit":"","n":17},{"id":"j18","name":"중새우","cat":"해산물","unit":"","n":18},{"id":"j19","name":"알시바","cat":"해산물","unit":"","n":19},{"id":"j20","name":"오솔","cat":"해산물","unit":"","n":20},{"id":"j21","name":"갑솔","cat":"해산물","unit":"","n":21},{"id":"j22","name":"죽순채","cat":"깡통류","unit":"","n":22},{"id":"j23","name":"죽순편","cat":"깡통류","unit":"","n":23},{"id":"j24","name":"식용유","cat":"소스류","unit":"","n":24},{"id":"j25","name":"고추기름","cat":"소스류","unit":"","n":25},{"id":"j26","name":"두반장","cat":"소스류","unit":"","n":26},{"id":"j27","name":"진간장","cat":"소스류","unit":"","n":27},{"id":"j28","name":"백후추","cat":"양념·가루","unit":"","n":28},{"id":"j29","name":"흑후추","cat":"양념·가루","unit":"","n":29},{"id":"j30","name":"감자전분","cat":"양념·가루","unit":"","n":30},{"id":"j31","name":"연두부","cat":"기타","unit":"","n":31}];
+const $=id=>document.getElementById(id);
+const load=(k,d)=>{try{return JSON.parse(localStorage.getItem("jiarin-"+k))??d}catch{return d}};
+const save=(k,v)=>{try{localStorage.setItem("jiarin-"+k,JSON.stringify(v));return true}catch{$("status").hidden=false;$("status").textContent="이 브라우저에 저장이 안 돼. 시크릿 모드인지 확인해.";return false}};
+let items=load("items2",SAMPLE),qty=load("qty",{}),cat="전체",managing=false,armed=null,editing=null;
+
+const cats=()=>[...new Set([...BASE,...items.map(i=>i.cat)])];
+const el=(tag,props={},...kids)=>{const e=Object.assign(document.createElement(tag),props);e.append(...kids);return e};
+const picked=()=>items.filter(i=>qty[i.id]>0);
+
+function label(btn,it){
+  btn.replaceChildren(it.name);
+  if(qty[it.id])btn.append(el("b",{textContent:`(${qty[it.id]}${it.unit||""})`}));
+}
+function setQty(id,v){
+  v=Math.max(0,Math.round((parseFloat(v)||0)*10)/10);
+  if(v)qty[id]=v;else delete qty[id];
+  save("qty",qty);
+  const cell=document.querySelector(`[data-id="${CSS.escape(id)}"]`),it=items.find(i=>i.id===id);
+  if(cell&&it){cell.classList.toggle("on",!!v);label(cell.firstChild,it)}
+  count();
+}
+function count(){const n=picked().length;$("done").textContent=n?`완료 (${n}개 품목)`:"완료";$("done").disabled=!n}
+
+function render(){
+  const used=cats().filter(c=>items.some(i=>i.cat===c));
+  if(cat!=="전체"&&!used.includes(cat))cat="전체";
+  $("chips").replaceChildren(...["전체",...used].map(c=>{
+    const b=el("button",{type:"button",textContent:c,onclick:()=>{cat=c;render()}});b.setAttribute("aria-pressed",c===cat);return b}));
+  const out=[];
+  for(const c of used){
+    if(cat!=="전체"&&c!==cat)continue;
+    out.push(el("h2",{textContent:c}));
+    for(const it of items.filter(i=>i.cat===c)){
+      if(!managing){
+        const pick=el("button",{type:"button",className:"pick",onclick:()=>setQty(it.id,(qty[it.id]||0)+1)});
+        label(pick,it);
+        const minus=el("button",{type:"button",className:"minus",textContent:"−",onclick:()=>setQty(it.id,(qty[it.id]||0)-1)});
+        minus.setAttribute("aria-label",it.name+" 빼기");
+        const cell=el("div",{className:"cell"+(qty[it.id]?" on":"")},pick,minus);
+        cell.dataset.id=it.id;
+        if(!out.at(-1)?.classList.contains("grid"))out.push(el("div",{className:"grid"}));
+        out.at(-1).append(cell);continue;
+      }
+      if(editing===it.id){out.push(editRow(it));continue}
+      const name=el("span",{className:"name",textContent:it.name},el("small",{textContent:it.unit||""}));
+      const row=el("div",{className:"row"},name);
+      const d=el("button",{type:"button",textContent:armed===it.id?"확인":"✕",onclick:()=>{if(armed!==it.id){armed=it.id;render()}else remove(it.id)}});
+      d.setAttribute("aria-label",it.name+" 삭제");
+      const m=el("button",{type:"button",textContent:"✎",onclick:()=>{editing=it.id;armed=null;render()}});
+      m.setAttribute("aria-label",it.name+" 수정");row.append(m,d);
+      out.push(row);
+    }
+  }
+  if(!out.length)out.push(el("p",{textContent:"품목이 없어. 품목 관리에서 추가해."}));
+  $("list").replaceChildren(...out);
+  count();
+  fit();
+}
+// 한 화면에 안 들어가면 4칸으로 촘촘하게
+function fit(){
+  document.body.classList.remove("dense");
+  if(!managing&&document.body.scrollHeight>innerHeight)document.body.classList.add("dense");
+}
+
+const CODE=location.hash.slice(1);
+const cloud=!PROJECT_ID.startsWith("여기에")&&CODE.length>=20;
+const DOC=`https://firestore.googleapis.com/v1/projects/${PROJECT_ID}/databases/(default)/documents/orders/${encodeURIComponent(CODE)}?key=${API_KEY}`;
+let busy=false;
+const say=m=>{$("status").textContent=m;$("status").hidden=!m};
+async function pull(){
+  const r=await fetch(DOC,{cache:"no-store"});
+  if(r.status===404)return null;
+  if(!r.ok)throw new Error(r.status);
+  return JSON.parse((await r.json()).fields.items.stringValue);
+}
+async function change(fn){
+  if(busy)return false;
+  busy=true;
+  try{
+    if(cloud)say("저장 중");
+    const next=fn((cloud&&await pull())||items);
+    if(cloud){
+      const r=await fetch(DOC,{method:"PATCH",headers:{"Content-Type":"application/json"},body:JSON.stringify({fields:{items:{stringValue:JSON.stringify(next)}}})});
+      if(!r.ok)throw new Error(r.status);
+    }
+    items=next;
+    const kept=save("items2",items);
+    if(cloud){say("웹에 저장됐어.");return true}
+    return kept;
+  }catch{say("저장 못 했어. 인터넷과 설정을 확인하고 다시 눌러.");return false}
+  finally{busy=false}
+}
+async function refresh(){
+  if(!cloud||busy||editing)return;
+  try{const v=await pull();if(v&&!busy&&!editing){items=v;save("items2",items);options();render()}say("")}
+  catch{say("웹 목록을 못 불러왔어. 이 폰에 저장된 목록이야.")}
+}
+
+function editRow(it){
+  const name=el("input",{id:"editName",value:it.name,className:"wide",required:true});name.setAttribute("aria-label","품목명");
+  const sel=el("select",{id:"editCat"},...cats().map(c=>el("option",{textContent:c})));sel.value=it.cat;sel.setAttribute("aria-label","분류");
+  const unit=el("input",{id:"editUnit",value:it.unit,placeholder:"단위"});unit.setAttribute("aria-label","단위");
+  const cancel=el("button",{type:"button",textContent:"취소",onclick:()=>{editing=null;render()}});
+  const ok=el("button",{textContent:"저장",className:"primary"});
+  return el("form",{className:"row edit",onsubmit:async e=>{
+    e.preventDefault();
+    const n=name.value.trim();if(!n)return;
+    const v={name:n,unit:unit.value.trim(),cat:sel.value};
+    if(await change(l=>l.map(x=>x.id===it.id?{...x,...v}:x))){editing=null;options();render()}
+  }},name,sel,unit,cancel,ok);
+}
+
+function options(){
+  const cur=$("newCat").value;
+  $("newCat").replaceChildren(...cats().map(c=>el("option",{textContent:c})),el("option",{value:"+",textContent:"새 분류 만들기"}));
+  if(cur)$("newCat").value=cur;
+}
+async function add(it){
+  if(!await change(l=>[...l,it]))return false;
+  options();render();return true;
+}
+async function remove(id){
+  armed=null;
+  if(await change(l=>l.filter(i=>i.id!==id))){delete qty[id];save("qty",qty)}
+  options();render();
+}
+
+$("manage").onclick=()=>{managing=!managing;armed=null;editing=null;$("manage").textContent=managing?"관리 끝":"품목 관리";$("addForm").hidden=!managing;$("bar").hidden=managing;options();render()};
+$("newCat").onchange=()=>{$("newCatName").hidden=$("newCat").value!=="+"};
+$("addForm").onsubmit=async e=>{
+  e.preventDefault();
+  const name=$("newName").value.trim();
+  const c=$("newCat").value==="+"?$("newCatName").value.trim():$("newCat").value;
+  if(!name||!c)return;
+  if(!await add({id:"i"+Date.now().toString(36),name,cat:c,unit:$("newUnit").value.trim(),n:Date.now()}))return;
+  $("newName").value="";$("newName").focus();
+};
+let clearArmed=false;
+$("clear").onclick=()=>{
+  if(!clearArmed){clearArmed=true;$("clear").textContent="정말 비우기";setTimeout(()=>{clearArmed=false;$("clear").textContent="비우기"},3000);return}
+  clearArmed=false;$("clear").textContent="비우기";qty={};save("qty",qty);save("draft",null);render();
+};
+let orders=load("orders",[]),delId=null;
+function view(v){
+  $("listView").hidden=v!=="list";$("sumView").hidden=v!=="sum";$("histView").hidden=v!=="hist";
+  $("manage").hidden=$("histBtn").hidden=v!=="list";
+  $("home").hidden=v==="list";
+  if(v==="list")render();
+  if(v==="hist"){delId=null;renderOrders()}
+  scrollTo(0,0);
+}
+function copyText(text){
+  const t=el("textarea",{value:text,readOnly:true});
+  t.style.cssText="position:fixed;top:0;opacity:0";
+  document.body.append(t);t.select();t.setSelectionRange(0,text.length);
+  let ok=false;try{ok=document.execCommand("copy")}catch{}
+  t.remove();
+  return ok?Promise.resolve():navigator.clipboard.writeText(text);
+}
+function renderOrders(){
+  $("histList").replaceChildren(...orders.map(o=>{
+    const btn=(text,onclick,cls="")=>el("button",{type:"button",textContent:text,onclick,className:cls});
+    const copy=btn("복사",async()=>{try{await copyText(o.text);copy.textContent="복사됨"}catch{copy.textContent="복사 실패"}});
+    const acts=delId===o.id
+      ?[el("span",{textContent:"지우면 되돌릴 수 없어"}),
+        btn("정말 삭제",()=>{orders=orders.filter(x=>x.id!==o.id);save("orders",orders);delId=null;renderOrders()},"primary"),
+        btn("취소",()=>{delId=null;renderOrders()})]
+      :[copy,btn("삭제",()=>{delId=o.id;renderOrders()})];
+    return el("article",{className:"entry"},el("p",{textContent:o.text}),el("div",{},...acts));
+  }));
+  if(!orders.length)$("histList").append(el("p",{textContent:"아직 완료한 발주가 없어."}));
+}
+// 같은 날 다시 완료하면 그 내역을 고치고, 비우거나 날짜가 바뀌면 새로 남긴다
+function record(text){
+  const day=new Date().toDateString(),draft=load("draft",null);
+  const old=draft&&draft.day===day&&orders.find(o=>o.id===draft.id);
+  if(old)old.text=text;
+  else{const id=Date.now().toString(36);orders.unshift({id,text});save("draft",{id,day})}
+  save("orders",orders);
+}
+$("done").onclick=()=>{
+  const d=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  let t=`[지아린 발주] ${d}`;
+  for(const c of cats()){
+    const l=picked().filter(i=>i.cat===c);
+    if(l.length)t+=`\n\n■ ${c}\n`+l.map(i=>`${i.name} ${qty[i.id]}${i.unit}`).join(", ");
+  }
+  $("out").value=t;$("copy").textContent="복사";record(t);view("sum");
+};
+$("back").onclick=$("home").onclick=()=>view("list");
+$("toHist").onclick=$("histBtn").onclick=()=>view("hist");
+$("copy").onclick=async()=>{
+  const out=$("out");
+  out.focus();out.select();out.setSelectionRange(0,out.value.length);
+  let ok=false;
+  try{ok=document.execCommand("copy")}catch{}
+  if(!ok){try{await navigator.clipboard.writeText(out.value);ok=true}catch{}}
+  $("copy").textContent=ok?"복사됨":"길게 눌러 복사해";
+};
+$("share").onclick=async()=>{
+  const text=$("out").value;
+  if(!navigator.share){$("status").hidden=false;$("status").textContent="여기선 바로 보내기가 안 돼. 복사해서 붙여넣어.";return}
+  try{await navigator.share({text})}
+  catch(e){if(e.name!=="AbortError"){$("status").hidden=false;$("status").textContent="보내기에 실패했어. 복사해서 붙여넣어."}}
+};
+options();render();
+if(!cloud)say(PROJECT_ID.startsWith("여기에")?"웹 저장 설정 전이야. 이 폰에만 저장돼.":"주소 뒤에 #코드가 없어. 이 폰에만 저장돼.");
+refresh();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+addEventListener("hashchange",()=>location.reload());
+addEventListener("resize",()=>{if(!managing)fit()});
+</script>
+<script>
+// 코드가 붙은 전용 링크가 아니면 화면을 열지 않는다
+if(location.protocol==="https:"){
+  document.body.style.visibility="hidden";
+  crypto.subtle.digest("SHA-256",new TextEncoder().encode(location.hash.slice(1))).then(buf=>{
+    const hex=[...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,"0")).join("");
+    if(hex!=="9777589893c64de394e47772b2e6a628f71bb7d7b17a3e76ab81720e66ada7d7")document.body.textContent="전달받은 링크로 열어줘.";
+    document.body.style.visibility="";
+  });
+}
+</script>
+</body>
+</html>
