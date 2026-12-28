@@ -28,7 +28,7 @@ h1{font-size:22px}
 #chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #status{color:var(--mute);font-size:14px}
 </style>
-<header><div class="brand"><h1>지아린 발주</h1><small id="ver">제작자 박우경 · 버전 0.1</small></div><div class="top"><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.96z"/></svg></button><button id="home" hidden>홈</button></div></header>
+<header><div class="brand"><h1>지아린 발주</h1><small id="ver">제작자 박우경 · 버전 0.2</small></div><div class="top"><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.96z"/></svg></button><button id="home" hidden>홈</button></div></header>
 <p id="today"></p>
 <p id="status" hidden></p>
 
@@ -82,8 +82,14 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 <button type="button" class="line" id="manage"><span>품목 관리</span><span aria-hidden="true">›</span></button>
 <button type="button" class="line" id="daysBtn"><span>발주 요일</span><span aria-hidden="true">›</span></button>
 <button type="button" class="line" id="histBtn"><span>발주 내역</span><span aria-hidden="true">›</span></button>
-<button type="button" class="line" id="verBtn" aria-expanded="false"><span>버전 정보</span><span>0.1</span></button>
-<p id="verNote" role="status" hidden>빌드테스트 중</p>
+<button type="button" class="line" id="verBtn" aria-expanded="false"><span>버전 정보</span><span>0.2</span></button>
+<div id="verNote" hidden>
+<p><b>현재 버전 0.2</b> · 빌드테스트 중</p>
+<dl>
+<dt>0.2</dt><dd>웹 데이터베이스 구축</dd>
+<dt>0.1</dt><dd>첫 빌드: 발주 체크 · 품목 관리 · 복사</dd>
+</dl>
+</div>
 </div>
 </section>
 
@@ -98,7 +104,7 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 #out{width:100%;min-height:50vh;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;line-height:1.7;resize:vertical}
 .acts{display:flex;gap:8px}.acts button{flex:1}
 </style>
-<div id="missing" hidden><strong>지난 발주 대비 누락 품목</strong><p>누르면 지난번 수량으로 담김.</p><div id="missList"></div></div>
+<div id="missing" hidden><strong>지난 발주 대비 누락 품목</strong><p>품목을 누르면 1씩 담기고 −로 뺌. 숫자는 담은 수량 / 지난번 수량.</p><div id="missList"></div></div>
 <textarea id="out" readonly aria-label="발주서"></textarea>
 <p id="saveState" role="status"></p>
 <button id="keep" class="primary">데이터 저장</button>
@@ -143,13 +149,18 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .menu .line{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:54px;padding:0 14px;font-size:15px;border:0;border-radius:0;background:none}
 .menu .line+.line{border-top:1px solid var(--line)}
 .seg{display:flex;gap:4px}
-#verNote{border-top:1px solid var(--line);padding:12px 14px;font-size:13px;color:var(--mute)}
+#verNote{border-top:1px solid var(--line);padding:12px 14px;font-size:13px}
+#verNote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;color:var(--mute)}
+#verNote dt{font-weight:700}
 .seg button{min-width:68px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .acts button{min-height:40px}
 #missing{border:2px solid var(--accent);background:var(--sel);border-radius:12px;padding:10px;margin:8px 0}
 #missing p{font-size:12px;color:var(--mute);margin:2px 0 6px}
-#missList{display:flex;flex-wrap:wrap;gap:6px;max-height:32vh;overflow-y:auto}
+#missList{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;max-height:32vh;overflow-y:auto}
+#missList .pick b{display:inline;margin-left:4px}
+#missList .cell .pick{flex-direction:row;flex-wrap:wrap}
+#missList .minus:disabled{opacity:.3}
 #missing+#out{min-height:30vh}
 .hint{font-size:12px;color:var(--mute);margin:6px 2px}
 .dayrow{padding:8px 10px}
@@ -209,9 +220,9 @@ function render(){
     out.push(el("h2",{textContent:c}));
     for(const it of items.filter(i=>i.cat===c)){
       if(!managing){
-        const pick=el("button",{type:"button",className:"pick",onclick:()=>setQty(it.id,(qty[it.id]||0)+1)});
+        const pick=el("button",{type:"button",className:"pick",onclick:()=>{unmove(it.id);setQty(it.id,(qty[it.id]||0)+1)}});
         label(pick,it);
-        const minus=el("button",{type:"button",className:"minus",textContent:"−",onclick:()=>setQty(it.id,(qty[it.id]||0)-1)});
+        const minus=el("button",{type:"button",className:"minus",textContent:"−",onclick:()=>{unmove(it.id);setQty(it.id,(qty[it.id]||0)-1)}});
         minus.setAttribute("aria-label",it.name+" 빼기");
         const cell=el("div",{className:"cell"+(qty[it.id]?" on":"")},pick,minus);
         cell.dataset.id=it.id;
@@ -327,7 +338,7 @@ $("addForm").onsubmit=async e=>{
 let clearArmed=false;
 $("clear").onclick=()=>{
   if(!clearArmed){clearArmed=true;$("clear").textContent="정말 비우기";setTimeout(()=>{clearArmed=false;$("clear").textContent="비우기"},3000);return}
-  clearArmed=false;$("clear").textContent="비우기";qty={};save("qty",qty);save("draft",null);render();
+  clearArmed=false;$("clear").textContent="비우기";qty={};moved={};save("qty",qty);save("moved",moved);save("draft",null);render();
 };
 let orders=load("orders",[]),delId=null;
 function view(v){
@@ -451,6 +462,9 @@ function sheet(){
   }
   return t;
 }
+// 교차 확인으로 담은 품목 {id: 지난번 수량}. 직접 고른 품목은 여기에 없다
+let moved=load("moved",{});
+const unmove=id=>{delete moved[id];save("moved",moved)};
 let days=load("days",{"육류":[2],"깡통류":[1,4],"소스류":[1,4],"양념·가루":[1,4]});
 // 저장한 발주의 품목별 수량. 예전 내역은 글자에서 읽는다
 function quantities(o){
@@ -473,24 +487,37 @@ function missing(){
   const found=[];
   for(const c of cats()){
     const on=days[c]||[];
-    if(on.length&&!on.includes(now.getDay()))continue;
+    const today=!on.length||on.includes(now.getDay());
     const list=items.filter(i=>i.cat===c);
     const recent=past.filter(q=>list.some(i=>q[i.id])).slice(0,4);
     for(const it of list){
-      if(qty[it.id])continue;
+      if(moved[it.id]&&qty[it.id]){found.push({it,n:moved[it.id]});continue}
+      if(!today||qty[it.id])continue;
       const had=recent.filter(q=>q[it.id]);
       if(had.length&&(recent[0][it.id]||had.length>=2))found.push({it,n:had[0][it.id]});
     }
   }
   return found;
 }
+function moveQty(it,n,step){
+  const v=Math.max(0,Math.min(n,(qty[it.id]||0)+step));
+  setQty(it.id,v);
+  if(qty[it.id]){moved[it.id]=n;save("moved",moved)}else unmove(it.id);
+  $("out").value=sheet();$("copy").textContent="복사";showMissing();
+  $("keep").disabled=!picked().length;$("keep").textContent="데이터 저장";
+  $("saveState").textContent="임시 상태. 데이터 저장을 눌러야 내역에 남음.";
+}
 function showMissing(){
-  const found=missing();
+  const found=missing(),top=$("missList").scrollTop;
   $("missing").hidden=!found.length;
-  $("missList").replaceChildren(...found.map(({it,n})=>el("button",{type:"button",textContent:`+ ${it.name} ${n}${it.unit||""}`,onclick:()=>{
-    setQty(it.id,n);$("out").value=sheet();showMissing();
-    $("keep").disabled=false;$("keep").textContent="데이터 저장";
-  }})));
+  $("missList").replaceChildren(...found.map(({it,n})=>{
+    const now=qty[it.id]||0,unit=it.unit||"";
+    const pick=el("button",{type:"button",className:"pick",onclick:()=>moveQty(it,n,1)},it.name,el("b",{textContent:`${now}/${n}${unit}`}));
+    const minus=el("button",{type:"button",className:"minus",textContent:"−",disabled:!now,onclick:()=>moveQty(it,n,-1)});
+    minus.setAttribute("aria-label",it.name+" 빼기");
+    return el("div",{className:"cell"+(now?" on":"")},pick,minus);
+  }));
+  $("missList").scrollTop=top;
 }
 function renderDays(){
   $("daysList").replaceChildren(...cats().map(c=>el("div",{className:"dayrow"},el("span",{textContent:c}),
@@ -532,7 +559,8 @@ function theme(mode){
 $("light").onclick=()=>theme("light");
 $("dark").onclick=()=>theme("dark");
 theme(load("theme",null));
-$("toHist").onclick=$("histBtn").onclick=()=>view("hist");
+$("toHist").onclick=()=>view("list");
+$("histBtn").onclick=()=>view("hist");
 $("copy").onclick=async()=>{
   const out=$("out");
   out.focus();out.select();out.setSelectionRange(0,out.value.length);
