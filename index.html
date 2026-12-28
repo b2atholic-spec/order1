@@ -28,7 +28,7 @@ h1{font-size:22px}
 #chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #status{color:var(--mute);font-size:14px}
 </style>
-<header><div class="brand"><h1>지아린 발주</h1><small id="ver">제작자 박우경 · 버전 0.2</small></div><div class="top"><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.96z"/></svg></button><button id="home" hidden>홈</button></div></header>
+<header><div class="brand"><h1>지아린 발주</h1><small id="ver">제작자 박우경 · 버전 0.3</small></div><div class="top"><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.96z"/></svg></button><button id="home" hidden>홈</button></div></header>
 <p id="today"></p>
 <p id="status" hidden></p>
 
@@ -78,19 +78,21 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 
 <section id="setView" hidden>
 <div class="menu">
-<div class="line"><span>화면 모드</span><div class="seg"><button type="button" id="light">라이트</button><button type="button" id="dark">다크</button></div></div>
+<div class="line"><span>화면 모드</span><div class="seg"><button type="button" id="light">라이트</button><button type="button" id="dark">다크</button><button type="button" id="custom">커스텀</button></div></div>
+<div id="customBox" hidden></div>
 <button type="button" class="line" id="manage"><span>품목 관리</span><span aria-hidden="true">›</span></button>
 <button type="button" class="line" id="daysBtn"><span>발주 요일</span><span aria-hidden="true">›</span></button>
-<button type="button" class="line" id="histBtn"><span>발주 내역</span><span aria-hidden="true">›</span></button>
-<button type="button" class="line" id="verBtn" aria-expanded="false"><span>버전 정보</span><span>0.2</span></button>
+<button type="button" class="line" id="verBtn" aria-expanded="false"><span>버전 정보</span><span>0.3</span></button>
 <div id="verNote" hidden>
-<p><b>현재 버전 0.2</b> · 빌드테스트 중</p>
+<p><b>현재 버전 0.3</b> · 파이널 테스트 중</p>
 <dl>
+<dt>0.3</dt><dd>파이널 테스트: 교차검증 · 발주 요일 · 화면 정리 · 커스텀 색상</dd>
 <dt>0.2</dt><dd>웹 데이터베이스 구축</dd>
 <dt>0.1</dt><dd>첫 빌드: 발주 체크 · 품목 관리 · 복사</dd>
 </dl>
 </div>
 </div>
+<button type="button" id="histBtn" class="primary">발주 내역</button>
 </section>
 
 <section id="daysView" hidden>
@@ -101,11 +103,12 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 <section id="sumView" hidden>
 <button id="toHist">← 뒤로</button>
 <style>
-#out{width:100%;min-height:50vh;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;line-height:1.7;resize:vertical}
+#paper{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;width:100%;min-height:50vh;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:8px 0;line-height:1.7}
 .acts{display:flex;gap:8px}.acts button{flex:1}
 </style>
 <div id="missing" hidden><strong>지난 발주 대비 누락 품목</strong><p>품목을 누르면 1씩 담기고 −로 뺌. 숫자는 담은 수량 / 지난번 수량.</p><div id="missList"></div></div>
-<textarea id="out" readonly aria-label="발주서"></textarea>
+<textarea id="out" readonly hidden></textarea>
+<div id="paper" aria-label="발주서"></div>
 <p id="saveState" role="status"></p>
 <button id="keep" class="primary">데이터 저장</button>
 <div class="acts"><button id="back">수정</button><button id="copy">복사</button><button id="phone">폰으로 저장</button></div>
@@ -133,7 +136,7 @@ h2{font-size:11px;padding:6px 0 3px}
 .row.edit input,.row.edit select,#addForm input,#addForm select{font-size:16px}
 #bar{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
 #bar button{min-height:40px}
-#out{font-size:13px;line-height:1.5}
+#paper{font-size:13px;line-height:1.5}
 .brand{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;min-width:0}
 #ver{font-size:11px;color:var(--mute)}
 header{min-height:42px;border-bottom:1px solid var(--line);margin-bottom:4px;padding:2px 0}
@@ -152,7 +155,13 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 #verNote{border-top:1px solid var(--line);padding:12px 14px;font-size:13px}
 #verNote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;color:var(--mute)}
 #verNote dt{font-weight:700}
-.seg button{min-width:68px}
+#histBtn{display:block;width:100%;min-height:54px;margin-top:20px;border-radius:12px;font-size:16px}
+.seg button{min-width:60px}
+#customBox{border-top:1px solid var(--line);padding:10px 14px}
+#customBox p{font-size:12px;font-weight:700;margin:6px 0 4px}
+#customBox div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+#customBox button{min-height:34px;padding:0;border:1px solid #8a8f8c;border-radius:8px}
+#customBox button[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .acts button{min-height:40px}
 #missing{border:2px solid var(--accent);background:var(--sel);border-radius:12px;padding:10px;margin:8px 0}
@@ -161,7 +170,13 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 #missList .pick b{display:inline;margin-left:4px}
 #missList .cell .pick{flex-direction:row;flex-wrap:wrap}
 #missList .minus:disabled{opacity:.3}
-#missing+#out{min-height:30vh}
+:root{--ok:#1c7c3c;--over:#b07d00;--added:#1b5fd1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ok:#55c97f;--over:#f2c230;--added:#74adff}}
+:root[data-theme="dark"]{--ok:#55c97f;--over:#f2c230;--added:#74adff}
+#missList .pick b.eq{color:var(--ok)}
+#missList .pick b.over{color:var(--over)}
+#paper .added{color:var(--added)}
+#missing~#paper{min-height:30vh}
 .hint{font-size:12px;color:var(--mute);margin:6px 2px}
 .dayrow{padding:8px 10px}
 .dayrow+.dayrow{border-top:1px solid var(--line)}
@@ -172,7 +187,7 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 #saveState{font-size:12px;color:var(--mute);margin:0 0 4px}
 #keep{width:100%;min-height:42px;margin-bottom:6px}
 #keep:disabled{opacity:.6}
-#out{min-height:45vh}
+#paper{min-height:45vh}
 .dense .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
 .dense h2{padding:1px 0}
 .dense .cell button{min-height:31px}
@@ -500,8 +515,7 @@ function missing(){
   return found;
 }
 function moveQty(it,n,step){
-  const v=Math.max(0,Math.min(n,(qty[it.id]||0)+step));
-  setQty(it.id,v);
+  setQty(it.id,(qty[it.id]||0)+step);
   if(qty[it.id]){moved[it.id]=n;save("moved",moved)}else unmove(it.id);
   $("out").value=sheet();$("copy").textContent="복사";showMissing();
   $("keep").disabled=!picked().length;$("keep").textContent="데이터 저장";
@@ -512,12 +526,28 @@ function showMissing(){
   $("missing").hidden=!found.length;
   $("missList").replaceChildren(...found.map(({it,n})=>{
     const now=qty[it.id]||0,unit=it.unit||"";
-    const pick=el("button",{type:"button",className:"pick",onclick:()=>moveQty(it,n,1)},it.name,el("b",{textContent:`${now}/${n}${unit}`}));
+    const pick=el("button",{type:"button",className:"pick",onclick:()=>moveQty(it,n,1)},it.name,el("b",{textContent:`${now}/${n}${unit}`,className:now===n?"eq":now>n?"over":""}));
     const minus=el("button",{type:"button",className:"minus",textContent:"−",disabled:!now,onclick:()=>moveQty(it,n,-1)});
     minus.setAttribute("aria-label",it.name+" 빼기");
     return el("div",{className:"cell"+(now?" on":"")},pick,minus);
   }));
   $("missList").scrollTop=top;
+  paint();
+}
+// 화면에 보이는 발주서. 교차 확인으로 담은 품목은 색을 다르게 (복사되는 글자는 out 그대로)
+function paint(){
+  const parts=[$("out").value.split("\n")[0]];
+  for(const c of cats()){
+    const l=picked().filter(i=>i.cat===c);
+    if(!l.length)continue;
+    parts.push(`\n\n■ ${c}\n`);
+    l.forEach((i,k)=>{
+      const t=`${i.name} ${qty[i.id]}${i.unit}`;
+      if(k)parts.push(", ");
+      parts.push(moved[i.id]?el("b",{className:"added",textContent:t}):t);
+    });
+  }
+  $("paper").replaceChildren(...parts);
 }
 function renderDays(){
   $("daysList").replaceChildren(...cats().map(c=>el("div",{className:"dayrow"},el("span",{textContent:c}),
@@ -551,23 +581,54 @@ $("back").onclick=()=>view("list");
 $("home").onclick=()=>{setManaging(false);view("list")};
 $("gear").onclick=()=>view("set");
 // 화면 모드: 고르기 전에는 폰 설정을 따른다
+const COLORS=[["흰색","#ffffff"],["크림","#fbf3dc"],["회색","#e3e7e5"],["분홍","#f9dde2"],["민트","#d6efe2"],["하늘","#d8e8fa"],["갈색","#46332a"],["초록","#1f4a38"],["남색","#1c2a4a"],["검정","#121212"]];
+const PARTS=[["bg","배경색"],["card","칸·버튼색"],["ink","글자색"]];
+const WHITE="#ffffff",BLACK="#121212";
+let custom=load("custom",{bg:"#fbf3dc",card:"#ffffff",ink:"#121212"});
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const lum=h=>rgb(h).map(v=>(v/=255)<=.03928?v/12.92:((v+.055)/1.055)**2.4).reduce((t,v,i)=>t+v*[.2126,.7152,.0722][i],0);
+const ratio=(a,b)=>{const [x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return (x+.05)/(y+.05)};
+const mix=(a,b,p)=>"#"+rgb(a).map((v,i)=>Math.round(v*p+rgb(b)[i]*(1-p)).toString(16).padStart(2,"0")).join("");
+const readable=h=>ratio(h,WHITE)>ratio(h,BLACK)?WHITE:BLACK;
+// 글자가 안 보이는 조합이 되면 나머지 색을 맞춰 바꾼다
+function pickColor(key,color){
+  const c={...custom,[key]:color};
+  if(key==="ink"){for(const k of ["bg","card"])if(ratio(color,c[k])<3)c[k]=readable(color)}
+  else if(ratio(c.ink,color)<3){
+    c.ink=readable(color);
+    const other=key==="bg"?"card":"bg";
+    if(ratio(c.ink,c[other])<3)c[other]=color;
+  }
+  custom=c;save("custom",c);theme("custom");
+}
+function vars(){
+  const {bg,card,ink}=custom,night=lum(card)<.2,accent=night?"#ff8a80":"#a3231f";
+  return {bg,card,ink,accent,on:night?"#1a0c0b":"#ffffff",mute:mix(ink,card,.72),line:mix(ink,card,.18),sel:mix(accent,card,.1),
+    ok:night?"#6fdb97":"#1a7037",over:night?"#f2c230":"#946800",added:night?"#8fc1ff":"#1b5fd1"};
+}
 function theme(mode){
-  if(mode){document.documentElement.dataset.theme=mode;save("theme",mode)}
+  const root=document.documentElement;
+  if(mode){root.dataset.theme=mode;save("theme",mode)}
   const now=mode||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");
-  $("light").setAttribute("aria-pressed",now==="light");$("dark").setAttribute("aria-pressed",now==="dark");
+  for(const [k,v] of Object.entries(vars()))now==="custom"?root.style.setProperty("--"+k,v):root.style.removeProperty("--"+k);
+  root.style.colorScheme=now==="custom"?(lum(custom.card)<.2?"dark":"light"):"";
+  for(const id of ["light","dark","custom"])$(id).setAttribute("aria-pressed",now===id);
+  $("customBox").hidden=now!=="custom";
+  $("customBox").replaceChildren(...PARTS.flatMap(([key,title])=>[el("p",{textContent:title}),el("div",{},...COLORS.map(([name,hex])=>{
+    const b=el("button",{type:"button",onclick:()=>pickColor(key,hex)});
+    b.style.background=hex;b.setAttribute("aria-label",`${title} ${name}`);b.setAttribute("aria-pressed",custom[key]===hex);
+    return b;
+  }))]));
 }
 $("light").onclick=()=>theme("light");
 $("dark").onclick=()=>theme("dark");
+$("custom").onclick=()=>theme("custom");
 theme(load("theme",null));
 $("toHist").onclick=()=>view("list");
 $("histBtn").onclick=()=>view("hist");
 $("copy").onclick=async()=>{
-  const out=$("out");
-  out.focus();out.select();out.setSelectionRange(0,out.value.length);
-  let ok=false;
-  try{ok=document.execCommand("copy")}catch{}
-  if(!ok){try{await navigator.clipboard.writeText(out.value);ok=true}catch{}}
-  $("copy").textContent=ok?"복사됨":"복사 실패. 길게 눌러 복사";
+  try{await copyText($("out").value);$("copy").textContent="복사됨"}
+  catch{$("copy").textContent="복사 실패. 길게 눌러 복사"}
 };
 $("phone").onclick=()=>savePhone($("out").value);
 showToday();options();render();
