@@ -95,6 +95,7 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 <dt>0.1</dt><dd>첫 빌드: 발주 체크 · 품목 관리 · 복사</dd>
 </dl>
 </div>
+<button type="button" class="line" id="funBtn"><span>?</span><span aria-hidden="true">›</span></button>
 </div>
 <button type="button" id="histBtn" class="primary">발주 내역</button>
 </section>
@@ -122,6 +123,30 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 <p id="saveState" role="status"></p>
 <button id="keep" class="primary">데이터 저장</button>
 <div class="acts"><button id="back">수정</button><button id="copy">복사</button><button id="phone">폰으로 저장</button></div>
+</section>
+<section id="funView" hidden>
+<div class="menu">
+<button type="button" class="line" id="gameBtn"><span>?</span><span aria-hidden="true">›</span></button>
+<button type="button" class="line" id="g2Btn"><span>??</span><span aria-hidden="true">›</span></button>
+<button type="button" class="line" id="g3Btn"><span>???</span><span aria-hidden="true">›</span></button>
+</div>
+</section>
+
+<section id="gameView" hidden>
+<div class="gtop"><span>점수 <b id="score">0</b></span><span>최고 <b id="best">0</b></span><button type="button" id="gameNew">새 게임</button></div>
+<div id="board" aria-label="2048 게임판"></div>
+<p id="gameMsg" role="status">밀어서 같은 숫자 합치기</p>
+</section>
+<section id="g2View" hidden>
+<div class="gtop"><span>승 <b id="omWin">0</b></span><span>패 <b id="omLose">0</b></span><button type="button" id="omNewBtn">새 게임</button></div>
+<canvas id="omCanvas" width="660" height="660" aria-label="게임판"></canvas>
+<p class="gmsg" id="omMsg" role="status"></p>
+</section>
+<section id="g3View" hidden>
+<div class="gtop"><span>지뢰 <b id="mnLeft">10</b></span><span>시간 <b id="mnTime">0</b>초</span><span>최단 <b id="mnBest">-</b></span></div>
+<div id="mnBoard" aria-label="게임판"></div>
+<p class="gmsg" id="mnMsg" role="status"></p>
+<div class="acts"><button type="button" id="mnFlag" aria-pressed="false">깃발 꽂기</button><button type="button" id="mnNewBtn">새 게임</button></div>
 </section>
 <div id="backBar" hidden><button type="button" id="navBack">← 뒤로</button></div>
 </main>
@@ -166,6 +191,27 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 #verNote{border-top:1px solid var(--line);padding:12px 14px;font-size:13px}
 #verNote dl{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin-top:8px;color:var(--mute)}
 #verNote dt{font-weight:700}
+#verNote+.line{border-top:1px solid var(--line)}
+.gtop{display:flex;align-items:center;gap:14px;margin:8px 0;font-size:14px}
+.gtop button{margin-left:auto}
+#board{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:repeat(4,1fr);gap:6px;width:min(100%,400px);aspect-ratio:1;margin:0 auto;padding:6px;background:#8f8a82;border-radius:12px;touch-action:none;user-select:none;-webkit-user-select:none}
+#board>div{position:relative;min-width:0;min-height:0;border-radius:8px;background:#cdc6bc}
+#board span{position:absolute;inset:0;z-index:1;display:flex;align-items:center;justify-content:center;border-radius:8px;color:#2b231c;font-size:28px;font-weight:800}
+#board [data-v="2"]{background:#f4eee4}#board [data-v="4"]{background:#efe2c4}
+#board [data-v="8"]{background:#f4b57a}#board [data-v="16"]{background:#f29a63}
+#board [data-v="32"]{background:#ef8062}#board [data-v="64"]{background:#e9603f}
+#board [data-v="128"],#board [data-v="256"]{background:#efd078;font-size:24px}
+#board [data-v="512"]{background:#ecc650;font-size:24px}
+#board [data-v="1024"],#board [data-v="2048"]{background:#eab92a;font-size:20px}
+#board [data-v="4096"]{background:#3d352d;color:#fff;font-size:20px}
+.gmsg{text-align:center;font-size:13px;color:var(--mute);margin:8px 0;min-height:18px}
+#mnBoard{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;width:min(100%,400px,calc((100vh - 290px)*.8));min-width:260px;margin:0 auto;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation}
+#mnBoard button{aspect-ratio:1;padding:0;min-width:0;min-height:0;font-size:18px;font-weight:800;border-radius:6px}
+#mnBoard button.open{background:var(--bg);border-color:transparent}
+#mnBoard [data-n="1"]{color:#2f74d0}#mnBoard [data-n="2"]{color:#2f9a58}#mnBoard [data-n="3"]{color:#d8463b}#mnBoard [data-n="4"]{color:#8a4fc4}
+#mnFlag[aria-pressed="true"]{border:2px solid var(--accent);background:var(--sel)}
+#omCanvas{display:block;width:min(100%,420px);aspect-ratio:1;margin:0 auto;border-radius:8px;touch-action:manipulation}
+#gameMsg{text-align:center;font-size:13px;color:var(--mute);margin:8px 0}
 #catAdd{display:flex;gap:6px;margin:6px 0}
 #catAdd input{flex:1;min-width:0;height:44px;padding:0 10px;font-size:16px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 #catAdd button{min-height:44px}
@@ -443,17 +489,27 @@ function view(v){
   $("setView").hidden=v!=="set";
   $("daysView").hidden=v!=="days";
   $("catsView").hidden=v!=="cats";
+  $("gameView").hidden=v!=="game";
+  $("funView").hidden=v!=="fun";
+  $("g2View").hidden=v!=="g2";$("g3View").hidden=v!=="g3";
+  // 게임 화면을 벗어나면 진행 중이던 판은 버린다. 최고 기록은 남긴다
+  if(v!=="game"){clearTimeout(pending);pending=null;game=null;save("game",null)}
+  if(v!=="g2"&&om){clearTimeout(om.wait);om=null}
+  if(v!=="g3"){mn=null;mnFlag=false;$("mnFlag").setAttribute("aria-pressed",false)}
+  if(v==="g2")drawOmok();
+  if(v==="g3")drawMines();
+  if(v==="game")drawGame();
   if(v==="cats"){editCat=null;renderCats()}
   if(v==="days")renderDays();
   $("gear").hidden=v!=="list"||managing;
   $("home").hidden=!$("gear").hidden;
   // 관리 화면은 날짜 대신 화면 이름을 크게 보여준다
   const draft=load("draft",null),edited=draft&&draft.edit?`최근 발주 수정 중 · ${draft.head.replace(/^.*?년 /,"").replace(/ .요일$/,"")}`:"";
-  const title=v==="list"?(managing?"품목 관리":edited):v==="sum"?edited:{set:"설정",cats:"분류 관리",days:"발주 요일",hist:"발주 내역"}[v]||"";
+  const title=v==="list"?(managing?"품목 관리":edited):v==="sum"?edited:{set:"설정",cats:"분류 관리",days:"발주 요일",hist:"발주 내역",fun:"?",game:"?",g2:"??",g3:"???"}[v]||"";
   $("title").textContent=title;$("title").hidden=!title;
   $("ver").hidden=v!=="list"||managing;
   $("today").hidden=!!title;
-  $("backBar").hidden=!(managing||["set","cats","days","hist"].includes(v));
+  $("backBar").hidden=!(managing||["set","cats","days","hist","fun","game","g2","g3"].includes(v));
   showToday();
   if(v==="list")render();
   if(v==="hist"){delId=null;renderOrders();syncOrders().then(()=>{if(!$("histView").hidden)renderOrders()})}
@@ -722,6 +778,192 @@ function renderCats(){
   }));
 }
 $("catsBtn").onclick=()=>view("cats");
+// 2048. 발주 데이터와는 따로 이 폰에만 저장한다
+let game=load("game",null),best=load("best",0);
+function addTile(){
+  const empty=game.cells.flatMap((v,i)=>v?[]:[i]);
+  if(!empty.length)return -1;
+  const i=empty[Math.floor(Math.random()*empty.length)];
+  game.cells[i]=Math.random()<.9?2:4;
+  return i;
+}
+function newGame(){game={cells:Array(16).fill(0),score:0};addTile();addTile();save("game",game)}
+const stuck=()=>game.cells.every((v,i)=>v&&(i%4===3||game.cells[i+1]!==v)&&(i>11||game.cells[i+4]!==v));
+let pending=null;
+// merged: 방금 합쳐진 칸(튀어오름), born: 새로 생긴 칸(커지면서 나타남)
+function drawGame(merged=[],born=-1){
+  clearTimeout(pending);pending=null;
+  if(!game)newGame();
+  $("board").replaceChildren(...game.cells.map((v,i)=>{
+    const slot=el("div");
+    if(!v)return slot;
+    const t=el("span",{textContent:v});t.dataset.v=Math.min(v,4096);slot.append(t);
+    if(merged.includes(i))t.animate([{transform:"scale(1)"},{transform:"scale(1.18)"},{transform:"scale(1)"}],160);
+    if(i===born)t.animate([{transform:"scale(0)"},{transform:"scale(1)"}],160);
+    return slot;
+  }));
+  $("score").textContent=game.score;$("best").textContent=best;
+  $("gameMsg").textContent=stuck()?"게임 끝. 새 게임을 누르면 다시 시작.":game.cells.some(v=>v>=2048)?"2048 달성. 계속 가능.":"밀어서 같은 숫자 합치기";
+}
+function slide(dir){
+  if(pending)drawGame();
+  let changed=false;
+  const moves=[],merged=[];
+  for(let n=0;n<4;n++){
+    // 미는 쪽부터 세는 한 줄의 칸 번호
+    const line=[0,1,2,3].map(k=>({left:n*4+k,right:n*4+3-k,up:k*4+n,down:(3-k)*4+n})[dir]);
+    const from=line.filter(i=>game.cells[i]),vals=from.map(i=>game.cells[i]),out=[];
+    for(let k=0;k<vals.length;k++){
+      const to=line[out.length];
+      moves.push([from[k],to]);
+      if(vals[k]===vals[k+1]){out.push(vals[k]*2);game.score+=vals[k]*2;moves.push([from[k+1],to]);merged.push(to);k++}
+      else out.push(vals[k]);
+    }
+    line.forEach((i,k)=>{if(game.cells[i]!==(out[k]||0)){game.cells[i]=out[k]||0;changed=true}});
+  }
+  if(!changed)return;
+  const born=addTile();
+  if(game.score>best){best=game.score;save("best",best)}
+  save("game",game);
+  // 화면의 타일을 먼저 밀어 보낸 뒤 새 상태를 그린다
+  const slots=$("board").children,step=slots[1].offsetLeft-slots[0].offsetLeft;
+  for(const [a,b] of moves){
+    const x=(b%4-a%4)*step,y=((b>>2)-(a>>2))*step;
+    if(x||y)slots[a].firstChild?.animate([{transform:"translate(0,0)"},{transform:`translate(${x}px,${y}px)`}],{duration:130,easing:"ease-in-out",fill:"forwards"});
+  }
+  pending=setTimeout(()=>drawGame(merged,born),130);
+}
+$("funBtn").onclick=()=>view("fun");
+const mixed=list=>{for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}return list};
+// 2: 오목 11x11. 내가 흑으로 먼저. 다섯 개 이상 이으면 승, 금수 없음
+const ON=11,OK=660/ON;
+let om=null,omRec=load("omrec",[0,0]);
+const omNew=()=>{if(om)clearTimeout(om.wait);om={g:Array(ON*ON).fill(0),turn:1,over:0,last:-1,wait:null}};
+// i를 지나는 다섯 칸 묶음들
+function omLines(i){
+  const out=[],x=i%ON,y=Math.floor(i/ON);
+  for(const [dx,dy] of [[1,0],[0,1],[1,1],[1,-1]])for(let s=-4;s<=0;s++){
+    const cells=[0,1,2,3,4].map(k=>[x+dx*(s+k),y+dy*(s+k)]);
+    if(cells.every(([a,b])=>a>=0&&a<ON&&b>=0&&b<ON))out.push(cells.map(([a,b])=>b*ON+a));
+  }
+  return out;
+}
+function omScore(i,me){
+  let score=0;
+  for(const line of omLines(i)){
+    const mine=line.filter(j=>om.g[j]===me).length,other=line.filter(j=>om.g[j]===3-me).length;
+    if(!other)score+=[1,12,150,1800,100000][mine]*1.1;
+    if(!mine)score+=[0,10,120,1500,20000][other];
+  }
+  return score+Math.random();
+}
+function omPut(i){
+  const me=om.turn;
+  om.g[i]=me;om.last=i;
+  if(omLines(i).some(line=>line.every(j=>om.g[j]===me))){om.over=me;omRec[me-1]++;save("omrec",omRec)}
+  else if(om.g.every(v=>v))om.over=3;
+  om.turn=3-me;drawOmok();
+}
+function omThink(){
+  let at=-1,top=-1;
+  om.g.forEach((v,i)=>{if(!v){const s=omScore(i,2);if(s>top){top=s;at=i}}});
+  omPut(at);
+}
+function drawOmok(){
+  if(!om)omNew();
+  const c=$("omCanvas").getContext("2d");
+  c.fillStyle="#e3c48a";c.fillRect(0,0,660,660);
+  c.strokeStyle="#6b5330";c.lineWidth=1.5;c.beginPath();
+  for(let n=0;n<ON;n++){const at=n*OK+OK/2;c.moveTo(OK/2,at);c.lineTo(660-OK/2,at);c.moveTo(at,OK/2);c.lineTo(at,660-OK/2)}
+  c.stroke();
+  om.g.forEach((v,i)=>{
+    if(!v)return;
+    const x=i%ON*OK+OK/2,y=Math.floor(i/ON)*OK+OK/2;
+    c.fillStyle=v===1?"#1c1a18":"#fbf8f2";c.beginPath();c.arc(x,y,OK*.43,0,7);c.fill();c.stroke();
+    if(i===om.last){c.fillStyle="#d8463b";c.beginPath();c.arc(x,y,6,0,7);c.fill()}
+  });
+  $("omWin").textContent=omRec[0];$("omLose").textContent=omRec[1];
+  $("omMsg").textContent=["","이김.","짐.","무승부."][om.over]||(om.turn===1?"내 차례 (흑)":"상대 차례");
+}
+$("g2Btn").onclick=()=>view("g2");
+$("omNewBtn").onclick=()=>{omNew();drawOmok()};
+$("omCanvas").onclick=e=>{
+  const r=$("omCanvas").getBoundingClientRect();
+  const x=Math.floor((e.clientX-r.left-$("omCanvas").clientLeft)/$("omCanvas").clientWidth*ON),y=Math.floor((e.clientY-r.top-$("omCanvas").clientTop)/$("omCanvas").clientHeight*ON);
+  const i=y*ON+x;
+  if(x<0||x>=ON||y<0||y>=ON||om.over||om.turn!==1||om.g[i])return;
+  omPut(i);
+  if(!om.over)om.wait=setTimeout(omThink,300);
+};
+// 3: 지뢰찾기 8x10, 지뢰 10개. 첫 칸과 그 주변에는 지뢰를 두지 않는다
+const MW=8,MH=10,MM=10;
+let mn=null,mnFlag=false,mnBest=load("mnbest",0);
+const near=i=>{const out=[];for(let r=-1;r<=1;r++)for(let c=-1;c<=1;c++){const x=i%MW+c,y=Math.floor(i/MW)+r;if((r||c)&&x>=0&&x<MW&&y>=0&&y<MH)out.push(y*MW+x)}return out};
+function mnNew(){mn={mine:null,open:new Set(),flag:new Set(),over:"",t:0};$("mnMsg").textContent="길게 누르면 깃발."}
+function drawMines(){
+  if(!mn)mnNew();
+  $("mnBoard").replaceChildren(...[...Array(MW*MH).keys()].map(i=>{
+    const open=mn.open.has(i),boom=mn.over==="lose"&&mn.mine.has(i);
+    const n=open?near(i).filter(j=>mn.mine.has(j)).length:0;
+    const b=el("button",{type:"button",textContent:boom?"💣":mn.flag.has(i)?"🚩":n||"",className:open?"open":"",
+      onclick:()=>mnFlag?mnMark(i):mnOpen(i),oncontextmenu:e=>{e.preventDefault();mnMark(i)}});
+    b.dataset.n=n;return b;
+  }));
+  $("mnLeft").textContent=MM-mn.flag.size;$("mnTime").textContent=mn.t;$("mnBest").textContent=mnBest?mnBest+"초":"-";
+}
+function mnMark(i){
+  if(mn.over||mn.open.has(i))return;
+  mn.flag.delete(i)||mn.flag.add(i);drawMines();
+}
+function mnOpen(i){
+  if(mn.over||mn.flag.has(i))return;
+  if(!mn.mine){
+    const safe=new Set([i,...near(i)]);
+    mn.mine=new Set(mixed([...Array(MW*MH).keys()].filter(x=>!safe.has(x))).slice(0,MM));
+  }
+  // 이미 연 숫자를 누르면, 깃발 수가 맞을 때 주변을 한꺼번에 연다
+  let stack=[i];
+  if(mn.open.has(i)){
+    const around=near(i);
+    if(around.filter(j=>mn.flag.has(j)).length!==around.filter(j=>mn.mine.has(j)).length)return;
+    stack=around.filter(j=>!mn.open.has(j)&&!mn.flag.has(j));
+  }
+  while(stack.length){
+    const x=stack.pop();
+    if(mn.open.has(x)||mn.flag.has(x))continue;
+    if(mn.mine.has(x)){mn.over="lose";$("mnMsg").textContent="실패. 새 게임을 누르면 다시 시작.";break}
+    mn.open.add(x);
+    if(!near(x).some(j=>mn.mine.has(j)))stack.push(...near(x));
+  }
+  if(!mn.over&&mn.open.size===MW*MH-MM){
+    mn.over="win";$("mnMsg").textContent="성공.";
+    if(!mnBest||mn.t<mnBest){mnBest=mn.t||1;save("mnbest",mnBest)}
+  }
+  drawMines();
+}
+function setFlag(on){mnFlag=on;$("mnFlag").setAttribute("aria-pressed",on)}
+$("g3Btn").onclick=()=>view("g3");
+$("mnFlag").onclick=()=>setFlag(!mnFlag);
+$("mnNewBtn").onclick=()=>{setFlag(false);mnNew();drawMines()};
+setInterval(()=>{
+  if(!mn||!mn.mine||mn.over||$("g3View").hidden||document.hidden)return;
+  mn.t++;$("mnTime").textContent=mn.t;
+},1000);
+$("gameBtn").onclick=()=>view("game");
+$("gameNew").onclick=()=>{newGame();drawGame()};
+let touch=null;
+$("board").onpointerdown=e=>{touch=[e.clientX,e.clientY];$("board").setPointerCapture(e.pointerId)};
+$("board").onpointercancel=()=>{touch=null};
+$("board").onpointerup=e=>{
+  if(!touch)return;
+  const x=e.clientX-touch[0],y=e.clientY-touch[1];touch=null;
+  if(Math.max(Math.abs(x),Math.abs(y))<24)return;
+  slide(Math.abs(x)>Math.abs(y)?(x>0?"right":"left"):(y>0?"down":"up"));
+};
+addEventListener("keydown",e=>{
+  const dir={ArrowLeft:"left",ArrowRight:"right",ArrowUp:"up",ArrowDown:"down"}[e.key];
+  if(dir&&!$("gameView").hidden){e.preventDefault();slide(dir)}
+});
 $("catAdd").onsubmit=e=>{
   e.preventDefault();
   const name=$("catName").value.trim();
@@ -777,7 +1019,7 @@ $("gear").onclick=()=>view("set");
 // 설정에서 들어간 화면은 설정으로, 설정에서는 홈으로
 $("navBack").onclick=()=>{
   if(managing){setManaging(false);view("set");return}
-  view($("setView").hidden?"set":"list");
+  view(["gameView","g2View","g3View"].some(id=>!$(id).hidden)?"fun":$("setView").hidden?"set":"list");
 };
 // 화면 모드: 고르기 전에는 폰 설정을 따른다
 const COLORS=[["흰색","#ffffff"],["크림","#fbf3dc"],["회색","#e3e7e5"],["분홍","#f9dde2"],["민트","#d6efe2"],["하늘","#d8e8fa"],["갈색","#46332a"],["초록","#1f4a38"],["남색","#1c2a4a"],["검정","#121212"]];
