@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>지아린 발주</title>
+<title>지아린 재고관리</title>
 <style>
 :root{--bg:#f4f6f5;--card:#fff;--ink:#17211d;--mute:#66736d;--line:#dbe2de;--accent:#a3231f;--on:#fff;--sel:#fbecea}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#121614;--card:#1b211e;--ink:#e8eeeb;--mute:#94a29b;--line:#2d3632;--accent:#e2574f;--on:#1a0c0b;--sel:#33201e}}
@@ -23,17 +23,30 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--card);border
 <style>
 header{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 0 8px}
 h1{font-size:22px}
-#chips{display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:2}
-#chips button{flex:none;border-radius:99px;min-height:40px}
-#chips button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:is(#chips,#sChips){display:flex;gap:6px;overflow-x:auto;padding:8px 0;position:sticky;top:0;background:var(--bg);z-index:2}
+:is(#chips,#sChips) button{flex:none;border-radius:99px;min-height:40px}
+:is(#chips,#sChips) button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 #status{color:var(--mute);font-size:14px}
 </style>
-<header><div class="brand"><h1>지아린 발주</h1><small id="ver">제작자 박우경 · 버전 0.4</small></div><div class="top"><span id="online" role="status" hidden></span><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.96z"/></svg></button><button id="home" hidden>홈</button></div></header>
+<header><div class="brand"><h1 id="brand">지아린 재고관리</h1><small id="ver">제작자 박우경 · 버전 0.4</small></div><div class="top"><span id="online" role="status" hidden></span><button id="gear" aria-label="설정"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.7 1.7 0 0 0-1.87-.34 1.7 1.7 0 0 0-1.04 1.56V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.35a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.7 1.7 0 0 0 .34-1.87 1.7 1.7 0 0 0-1.56-1.04H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.65 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.7 1.7 0 0 0 1.87.34H9a1.7 1.7 0 0 0 1.04-1.56V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1.04 1.56 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.7 1.7 0 0 0-.34 1.87V9a1.7 1.7 0 0 0 1.56 1.04H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51.96z"/></svg></button><button id="home" hidden>홈</button></div></header>
 <p id="today"></p>
 <h3 id="title" hidden></h3>
 <p id="status" hidden></p>
 
-<section id="listView">
+<section id="startView">
+<button type="button" class="pickMode" id="goOrder"><b>발주</b><span id="orderNote"></span></button>
+<button type="button" class="pickMode" id="goStock"><b>재고</b><span id="stockNote"></span></button>
+</section>
+
+<section id="stockView" hidden>
+<nav id="sChips" aria-label="분류"></nav>
+<div id="sList"></div>
+<div id="stockBar"><div><button type="button" id="logBtn">변경 내역</button><button type="button" id="zeroCopy" class="primary">없는 품목 복사</button></div></div>
+</section>
+
+<section id="stocklogView" hidden><div id="logList"></div></section>
+
+<section id="listView" hidden>
 <style>
 h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 .row{display:flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 6px 6px 12px;margin-bottom:6px}
@@ -49,8 +62,8 @@ h2{font-size:14px;color:var(--mute);padding:16px 0 6px}
 .row.edit input,.row.edit select{width:100%;min-width:0;height:44px;text-align:left;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
 .row.edit .wide{grid-column:1/-1}
 .row.edit button{width:100%;font-size:16px}
-#bar{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:3}
-#bar div{max-width:560px;margin:0 auto;display:flex;gap:8px}
+:is(#bar,#stockBar){position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:3}
+:is(#bar,#stockBar) div{max-width:560px;margin:0 auto;display:flex;gap:8px}
 .primary{background:var(--accent);color:var(--on);border-color:var(--accent);font-weight:700}
 #done{flex:1}
 #recent{white-space:nowrap}
@@ -156,8 +169,8 @@ body{font-size:14px;padding:0 8px 68px}
 header{padding:6px 0 2px}
 h1{font-size:17px}
 button{min-height:34px;padding:0 10px;touch-action:manipulation}
-#chips{padding:4px 0;gap:4px}
-#chips button{min-height:30px;font-size:13px}
+:is(#chips,#sChips){padding:4px 0;gap:4px}
+:is(#chips,#sChips) button{min-height:30px;font-size:13px}
 #status{font-size:12px}
 h2{font-size:11px;padding:6px 0 3px}
 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
@@ -170,8 +183,8 @@ h2{font-size:11px;padding:6px 0 3px}
 .row{margin-bottom:4px;padding:3px 3px 3px 8px}
 .row button{width:36px}
 .row.edit input,.row.edit select,#addForm input,#addForm select{font-size:16px}
-#bar{padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-#bar button{min-height:40px}
+:is(#bar,#stockBar){padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
+:is(#bar,#stockBar) button{min-height:40px}
 #paper{font-size:13px;line-height:1.5}
 .brand{display:flex;align-items:baseline;flex-wrap:wrap;column-gap:6px;min-width:0}
 #ver{font-size:11px;color:var(--mute)}
@@ -179,8 +192,8 @@ header{min-height:42px;border-bottom:1px solid var(--line);margin-bottom:4px;pad
 #gear,#home{min-width:44px;height:36px;display:flex;align-items:center;justify-content:center}
 #online{align-self:center;font-size:12px;font-weight:700;color:var(--mute);white-space:nowrap;margin-right:4px}
 #online:not([hidden])::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#2fa35b;margin-right:4px;vertical-align:1px}
-#chips{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;padding:6px 0 2px}
-#chips button{border-radius:8px;min-height:28px;padding:0 2px;font-size:12px;white-space:nowrap}
+:is(#chips,#sChips){display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;overflow:visible;padding:6px 0 2px}
+:is(#chips,#sChips) button{border-radius:8px;min-height:28px;padding:0 2px;font-size:12px;white-space:nowrap}
 h2{display:flex;align-items:center;gap:8px;font-weight:700;padding:3px 0 2px}
 h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .cell .pick,.dense .cell .pick{text-align:center;padding:1px 2px;display:flex;flex-direction:column;align-items:center;justify-content:center}
@@ -264,11 +277,24 @@ h2::after{content:"";flex:1;height:1px;background:var(--line)}
 .dense .cell .pick{min-height:31px;padding-left:4px;font-size:12px}
 .dense .cell .minus{width:22px}
 /* 메인 화면: -버튼은 담은 칸에만 보인다. 자리는 늘 남겨서 크기와 이름 위치가 그대로다 */
-#list .cell:not(.on) .minus:not(.grip){visibility:hidden}
-#list .pick.lab{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center}
-#list .pick.lab>span{grid-area:1/1;max-width:100%}
-#list .pick.lab>.ghost{visibility:hidden}
-#list .pick.lab b{white-space:nowrap}
+:is(#list,#sList) .cell:not(.on) .minus:not(.grip){visibility:hidden}
+:is(#list,#sList) .pick.lab{display:grid;grid-template-columns:minmax(0,1fr);align-content:center;justify-items:center}
+:is(#list,#sList) .pick.lab>span{grid-area:1/1;max-width:100%}
+:is(#list,#sList) .pick.lab>.ghost{visibility:hidden}
+:is(#list,#sList) .pick.lab b{white-space:nowrap}
+/* 재고: 0개는 빨간색, 있으면 보통 칸 */
+#sList .cell.on{background:var(--card);border-color:var(--line)}
+#sList .pick b{color:var(--ink)}
+#sList .cell.zero{background:var(--sel);border-color:var(--accent);color:var(--accent);font-weight:700}
+#sList .cell.zero .pick b{color:var(--accent)}
+#zeroCopy{flex:1}
+#logBtn{white-space:nowrap}
+.pickMode{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;width:100%;min-height:150px;margin-top:14px;border-radius:16px}
+.pickMode b{font-size:30px}
+.pickMode span{font-size:13px;color:var(--mute)}
+.logrow{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;align-items:center;padding:8px 10px;background:var(--card);border:1px solid var(--line);border-radius:8px;margin-bottom:4px}
+.logrow time{font-size:12px;color:var(--mute)}
+.logrow b.none{color:var(--accent)}
 </style>
 <script>
 // Firebase 설정: 아래 두 줄의 따옴표 안만 바꿔
@@ -299,7 +325,7 @@ function setQty(id,v){
   v=Math.max(0,Math.round((parseFloat(v)||0)*10)/10);
   if(v)qty[id]=v;else delete qty[id];
   save("qty",qty);
-  const cell=document.querySelector(`[data-id="${CSS.escape(id)}"]`),it=items.find(i=>i.id===id);
+  const cell=document.querySelector(`#list [data-id="${CSS.escape(id)}"]`),it=items.find(i=>i.id===id);
   if(cell&&it){cell.classList.toggle("on",!!v);label(cell.firstChild,it)}
   count();
 }
@@ -406,6 +432,8 @@ async function refresh(){
     if(f.cats&&!busy){catList=JSON.parse(f.cats.stringValue);save("cats",catList);options();render();if(!$("catsView").hidden&&!editCat)renderCats()}
     if(f.items&&!busy&&!editing){items=JSON.parse(f.items.stringValue);save("items2",items);options();render()}
     say("");
+    if(!$("stockView").hidden)renderStock();
+    if(!$("startView").hidden)renderStart();
   }
   catch{say("웹 목록 불러오기 실패. 폰에 저장된 목록 표시 중.")}
 }
@@ -497,8 +525,13 @@ $("clear").onclick=()=>{
   // 비운 뒤 화면을 새로 불러온다. 인터넷이 없으면 오류 화면이 뜨므로 비우기만 한다
   if(navigator.onLine)location.reload();
 };
-let orders=load("orders",[]),delId=null;
+let orders=load("orders",[]),delId=null,origin="start";
 function view(v){
+  const main=["start","list","stock"].includes(v)&&!managing;
+  // 설정에서 뒤로 가면 들어오기 전 화면으로
+  if(main)origin=v;
+  $("startView").hidden=v!=="start";$("stockView").hidden=v!=="stock";$("stocklogView").hidden=v!=="stocklog";
+  $("brand").textContent=v==="sum"||v==="list"&&!managing?"지아린 발주":"지아린 재고관리";
   $("listView").hidden=v!=="list";$("sumView").hidden=v!=="sum";$("histView").hidden=v!=="hist";
   $("setView").hidden=v!=="set";
   $("daysView").hidden=v!=="days";
@@ -515,17 +548,21 @@ function view(v){
   if(v==="game")drawGame();
   if(v==="cats"){editCat=null;renderCats()}
   if(v==="days")renderDays();
-  $("gear").hidden=v!=="list"||managing;
-  $("home").hidden=!$("gear").hidden;
+  $("gear").hidden=!main;
+  $("home").hidden=v==="start";
   // 관리 화면은 날짜 대신 화면 이름을 크게 보여준다
   const draft=load("draft",null),edited=draft&&draft.edit?`최근 발주 수정 중 · ${draft.head.replace(/^.*?년 /,"").replace(/ .요일$/,"")}`:"";
-  const title=v==="list"?(managing?"품목 관리":edited):v==="sum"?edited:{set:"설정",cats:"분류 관리",days:"발주 요일",hist:"발주 내역",fun:"?",game:"?",g2:"??",g3:"???"}[v]||"";
+  const title=v==="list"?(managing?"품목 관리":edited):v==="sum"?edited:{set:"설정",cats:"분류 관리",days:"발주 요일",hist:"발주 내역",stocklog:"재고 변경 내역",fun:"?",game:"?",g2:"??",g3:"???"}[v]||"";
   $("title").textContent=title;$("title").hidden=!title;
-  $("ver").hidden=v!=="list"||managing;
+  $("ver").hidden=!main;
   $("today").hidden=!!title;
-  $("backBar").hidden=!(managing||["set","cats","days","hist","fun","game","g2","g3"].includes(v));
+  $("backBar").hidden=!(managing||["set","cats","days","hist","fun","game","g2","g3","stocklog"].includes(v));
   showToday();
   if(v==="list")render();
+  if(v==="start")renderStart();
+  if(v==="stock")renderStock();
+  if(v==="stocklog")renderLog();
+  if(["start","stock","stocklog"].includes(v))syncStock();
   if(v==="hist"){delId=null;renderOrders();syncOrders().then(()=>{if(!$("histView").hidden)renderOrders()})}
   scrollTo(0,0);
 }
@@ -1028,12 +1065,12 @@ $("keep").onclick=async()=>{
   $("saveState").textContent=ok?"데이터베이스에 저장됨.":"저장 실패. 인터넷 확인 후 다시 시도.";
 };
 $("back").onclick=()=>view("list");
-$("home").onclick=()=>{setManaging(false);freshIfSaved();view("list")};
+$("home").onclick=()=>{setManaging(false);freshIfSaved();view("start")};
 $("gear").onclick=()=>view("set");
 // 설정에서 들어간 화면은 설정으로, 설정에서는 홈으로
 $("navBack").onclick=()=>{
   if(managing){setManaging(false);view("set");return}
-  view(["gameView","g2View","g3View"].some(id=>!$(id).hidden)?"fun":$("setView").hidden?"set":"list");
+  view(["gameView","g2View","g3View"].some(id=>!$(id).hidden)?"fun":!$("stocklogView").hidden?"stock":$("setView").hidden?"set":origin);
 };
 // 화면 모드: 고르기 전에는 폰 설정을 따른다
 const COLORS=[["흰색","#ffffff"],["크림","#fbf3dc"],["회색","#e3e7e5"],["분홍","#f9dde2"],["민트","#d6efe2"],["하늘","#d8e8fa"],["갈색","#46332a"],["초록","#1f4a38"],["남색","#1c2a4a"],["검정","#121212"]];
@@ -1086,7 +1123,144 @@ $("copy").onclick=async()=>{
   catch{$("copy").textContent="복사 실패. 길게 눌러 복사"}
 };
 $("phone").onclick=()=>savePhone($("out").value);
-showToday();freshIfSaved();options();view("list");
+// 재고: 품목별 남은 수량. 바뀐 품목만 웹에 올려서 다른 기기가 고친 품목을 덮어쓰지 않는다
+let stock=load("stock",{}),stockDirty=load("stockdirty",{}),stockLog=load("stocklog",{}),logDirty=load("logdirty",{}),scat="전체";
+let openLog={},flushTimer=null,stockChain=Promise.resolve();
+const count0=()=>items.filter(i=>!stock[i.id]).length;
+function keepStock(){save("stock",stock);save("stockdirty",stockDirty);save("stocklog",stockLog);save("logdirty",logDirty)}
+function setStock(it,v){
+  v=Math.max(0,Math.round(v*10)/10);
+  const old=stock[it.id]||0,now=Date.now();
+  if(v===old)return;
+  stock[it.id]=v;stockDirty[it.id]=true;
+  // 1분 안에 이어서 누른 것은 내역 한 줄로 합친다
+  let key=openLog[it.id];
+  if(stockLog[key]&&now-stockLog[key].t<60000){
+    Object.assign(stockLog[key],{to:v,t:now});
+    if(stockLog[key].from===v){delete stockLog[key];delete openLog[it.id]}
+  }else{
+    key="l"+now.toString(36)+Math.random().toString(36).slice(2,5);
+    openLog[it.id]=key;stockLog[key]={t:now,name:it.name,unit:it.unit||"",from:old,to:v};
+  }
+  logDirty[key]=true;
+  // 내역은 최근 200줄만
+  for(const k of Object.keys(stockLog).sort((a,b)=>stockLog[b].t-stockLog[a].t).slice(200)){delete stockLog[k];logDirty[k]=true}
+  keepStock();
+  const cell=document.querySelector(`#sList [data-id="${CSS.escape(it.id)}"]`);
+  if(cell)paintStock(cell,it);
+  countStock();
+  clearTimeout(flushTimer);flushTimer=setTimeout(syncStock,800);
+}
+function paintStock(cell,it){
+  const n=stock[it.id]||0;
+  cell.classList.toggle("on",n>0);cell.classList.toggle("zero",!n);
+  cell.firstChild.replaceChildren(el("span",{},it.name,el("b",{textContent:`(${n}${it.unit||""})`})));
+}
+function countStock(){const n=count0();$("zeroCopy").textContent=n?`없는 품목 복사 (${n})`:"없는 품목 없음";$("zeroCopy").disabled=!n}
+function renderStock(){
+  const used=cats().filter(c=>items.some(i=>i.cat===c));
+  if(scat!=="전체"&&!used.includes(scat))scat="전체";
+  $("sChips").replaceChildren(...["전체",...used].map(c=>{
+    const b=el("button",{type:"button",textContent:c,onclick:()=>{scat=c;renderStock()}});b.setAttribute("aria-pressed",c===scat);return b}));
+  const out=[];
+  for(const c of used){
+    if(scat!=="전체"&&c!==scat)continue;
+    const grid=el("div",{className:"grid"});
+    for(const it of items.filter(i=>i.cat===c)){
+      const pick=el("button",{type:"button",className:"pick lab",onclick:()=>setStock(it,(stock[it.id]||0)+1)});
+      const minus=el("button",{type:"button",className:"minus",textContent:"−",onclick:()=>setStock(it,(stock[it.id]||0)-1)});
+      minus.setAttribute("aria-label",it.name+" 빼기");
+      const cell=el("div",{className:"cell"},pick,minus);
+      cell.dataset.id=it.id;
+      cell.onclick=e=>{if(e.target===cell)pick.click()};
+      paintStock(cell,it);grid.append(cell);
+    }
+    out.push(el("h2",{textContent:c}),grid);
+  }
+  if(!out.length)out.push(el("p",{textContent:"품목 없음. 품목 관리에서 추가."}));
+  $("sList").replaceChildren(...out);
+  countStock();fit();
+}
+function renderStart(){
+  const n=picked().length;
+  $("orderNote").textContent=n?`담은 품목 ${n}개`:"주문할 수량 담기";
+  $("stockNote").textContent=`없는 품목 ${count0()}개`;
+  document.body.classList.remove("dense");
+}
+function renderLog(){
+  let day="";
+  const out=[];
+  for(const e of Object.values(stockLog).sort((a,b)=>b.t-a.t)){
+    const d=new Date(e.t),date=d.toLocaleDateString("ko-KR",{month:"long",day:"numeric",weekday:"short"});
+    if(date!==day){day=date;out.push(el("h2",{textContent:date}))}
+    out.push(el("div",{className:"logrow"},el("time",{textContent:d.toLocaleTimeString("ko-KR",{hour:"2-digit",minute:"2-digit",hour12:false})}),
+      el("span",{textContent:e.name}),el("b",{textContent:`${e.from} → ${e.to}${e.unit}`,className:e.to?"":"none"})));
+  }
+  if(!out.length)out.push(el("p",{className:"hint",textContent:"변경 내역 없음."}));
+  $("logList").replaceChildren(...out);
+}
+// 웹에서 받은 값을 반영한다. 아직 못 올린 것은 폰 값을 지킨다
+function applyStock(f){
+  // 순서만 다른 것은 바뀐 것으로 치지 않는다
+  const sig=()=>JSON.stringify([Object.entries(stock).filter(x=>x[1]).sort(),Object.keys(stockLog).sort().map(k=>[k,stockLog[k].to,stockLog[k].t])]);
+  const before=sig();
+  const nums=f.stock?.mapValue?.fields||{},logs=f.stocklog?.mapValue?.fields||{};
+  for(const id of new Set([...Object.keys(stock),...Object.keys(nums)])){
+    if(stockDirty[id])continue;
+    const v=Number(nums[id]?.doubleValue??nums[id]?.integerValue??0);
+    if(v!==(stock[id]||0)){stock[id]=v;delete openLog[id]}
+  }
+  const next={};
+  for(const [k,v] of Object.entries(logs))next[k]=JSON.parse(v.stringValue);
+  for(const k in logDirty){if(stockLog[k])next[k]=stockLog[k];else delete next[k]}
+  stockLog=next;keepStock();
+  if(sig()===before)return;
+  if(!$("stockView").hidden)renderStock();
+  if(!$("stocklogView").hidden)renderLog();
+  if(!$("startView").hidden)renderStart();
+}
+async function stockNow(){
+  if(!cloud)return;
+  const ids=Object.keys(stockDirty).slice(0,40),keys=Object.keys(logDirty).slice(0,60),mask="&mask.fieldPaths=stock&mask.fieldPaths=stocklog";
+  if(!ids.length&&!keys.length){
+    // 발주 내역까지 받지 않게 재고 칸만 받는다
+    const g=await fetch(DOC+mask,{cache:"no-store"});
+    if(!g.ok&&g.status!==404)throw new Error(g.status);
+    applyStock(g.ok?(await g.json()).fields||{}:{});return;
+  }
+  const nums=Object.fromEntries(ids.map(id=>[id,{doubleValue:stock[id]||0}]));
+  const logs=Object.fromEntries(keys.filter(k=>stockLog[k]).map(k=>[k,{stringValue:JSON.stringify(stockLog[k])}]));
+  const r=await fetch(DOC+ids.map(id=>"&updateMask.fieldPaths=stock."+id).join("")+keys.map(k=>"&updateMask.fieldPaths=stocklog."+k).join("")+mask,{method:"PATCH",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({fields:{...(ids.length?{stock:{mapValue:{fields:nums}}}:{}),...(Object.keys(logs).length?{stocklog:{mapValue:{fields:logs}}}:{})}})});
+  if(!r.ok)throw new Error(r.status);
+  const f=(await r.json()).fields||{};
+  // 올리는 사이에 또 바뀐 것은 다음 번에 올린다
+  for(const id of ids)if(nums[id].doubleValue===(stock[id]||0))delete stockDirty[id];
+  for(const k of keys)if(logs[k]?.stringValue===(stockLog[k]&&JSON.stringify(stockLog[k])))delete logDirty[k];
+  applyStock(f);
+  if(Object.keys(stockDirty).length||Object.keys(logDirty).length)syncStock();
+}
+let stockFailed=false;
+function syncStock(){
+  stockChain=stockChain.then(stockNow).then(()=>{if(stockFailed){stockFailed=false;say("")}},()=>{stockFailed=true;say("재고 웹 저장·불러오기 실패. 인터넷이 되면 다시 시도.")});
+}
+setInterval(()=>{if(!document.hidden&&["startView","stockView","stocklogView"].some(id=>!$(id).hidden))syncStock()},10000);
+addEventListener("online",syncStock);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)syncStock()});
+$("goOrder").onclick=()=>view("list");
+$("goStock").onclick=()=>view("stock");
+$("logBtn").onclick=()=>view("stocklog");
+$("zeroCopy").onclick=async()=>{
+  const d=new Date().toLocaleDateString("ko-KR",{year:"numeric",month:"long",day:"numeric",weekday:"long"});
+  let t=`[지아린 재고] ${d} 없는 품목`;
+  for(const c of cats()){
+    const l=items.filter(i=>i.cat===c&&!stock[i.id]);
+    if(l.length)t+=`\n\n■ ${c}\n`+l.map(i=>i.name).join(", ");
+  }
+  try{await copyText(t);$("zeroCopy").textContent="복사됨"}catch{$("zeroCopy").textContent="복사 실패"}
+  setTimeout(countStock,1500);
+};
+showToday();freshIfSaved();options();view("start");
 if(!cloud)say(PROJECT_ID.startsWith("여기에")?"웹 저장 설정 전. 이 폰에만 저장됨.":"주소에 #코드 없음. 이 폰에만 저장됨.");
 refresh();syncOrders();
 // 지금 앱을 켜 둔 기기 수. 각 기기가 20초마다 자기 칸에만 시각을 남기고, 50초 넘게 소식이 없으면 뺀다
